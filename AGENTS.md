@@ -114,3 +114,11 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 4. A video with sound keeps it on the `<video>` (`data-has-audio="true"`, no `muted`). Use a separate `<audio>` for music, voiceover, replacement audio, J/L cuts, or audio detached in Studio. Silent footage and b-roll: `muted`.
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
+
+## Default Reel Style (Master Style Sheet)
+
+Before designing, scripting, animating, or rendering any Reel in this workspace, read and apply [Style Reference/Master Style Sheet.md](file:///k:/Big%20Things/VidEditor/Style%20Reference/Master%20Style%20Sheet.md).
+
+- Apply its pacing (`2.0s–3.5s` shot cadence, zero dead air), transitions (hard cuts, diagonal band wipes, blur-zooms, rare glitch pivots), dual-font kinetic captions, micro-animated motion grammar, and `-14 LUFS` 3-layer sound design to **every Reel** you build.
+- **Take inspiration, don't copy:** adapt the visual theme, palette, typography, and motion choices to each Reel's topic rather than cloning any reference creator's exact layout, handle, or branding.
+- Save final rendered Reels to `Export/`.

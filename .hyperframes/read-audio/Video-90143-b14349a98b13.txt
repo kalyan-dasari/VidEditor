@@ -1,0 +1,5 @@
+K:\Big Things\VidEditor\Style Reference\Video-90143.mp4 · 29.6 s · not separated
+
+
+! not separated into stems: quality local keeps audio on this machine; --quality best separates it through HeyGen
+! no transcript and no stems: voice and effects are not read, because the mix alone does not tell speech from music; run hyperframes transcribe K:\Big Things\VidEditor\Style Reference\Video-90143.mp4 and pass --transcript
