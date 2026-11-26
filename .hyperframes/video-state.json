@@ -33,7 +33,7 @@
   "checks": {
     "latest": {
       "revision": null,
-      "id": "b00dc883-fe92-440c-b764-5c6ea527f724"
+      "id": "7e14c50a-c203-426a-971f-2c81624a7887"
     },
     "revisions": {},
     "unversioned": [
@@ -67,6 +67,41 @@
         },
         "createdAt": 1795696879600,
         "contentHash": "9c9c8fc2c3bb2d996bc093073d680e65d091d117f2db3b3f0927ee3fa583b72d",
+        "revision": null,
+        "inputFingerprint": "7eefc80ccd150799ffaf998f5968146a4866ee27ef213f70705da277ecd250b2",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      },
+      {
+        "id": "7e14c50a-c203-426a-971f-2c81624a7887",
+        "scope": "project",
+        "report": "K:\\Big Things\\VidEditor\\.hyperframes\\artifacts\\checks\\7e14c50a-c203-426a-971f-2c81624a7887.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1795696916936,
+        "contentHash": "d487ba80611bd19c1e4840d06fa66ca2cbf7f2632d918d50b22b9c6a638f0d68",
         "revision": null,
         "inputFingerprint": "7eefc80ccd150799ffaf998f5968146a4866ee27ef213f70705da277ecd250b2",
         "inputScope": "local-project-files",
