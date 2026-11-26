@@ -121,4 +121,5 @@ Before designing, scripting, animating, or rendering any Reel in this workspace,
 
 - Apply its pacing (`2.0s–3.5s` shot cadence, zero dead air), transitions (hard cuts, diagonal band wipes, blur-zooms, rare glitch pivots), dual-font kinetic captions, micro-animated motion grammar, and `-14 LUFS` 3-layer sound design to **every Reel** you build.
 - **Take inspiration, don't copy:** adapt the visual theme, palette, typography, and motion choices to each Reel's topic rather than cloning any reference creator's exact layout, handle, or branding.
+- **Saved Preset (`presets/tenglish-split-reel/`):** Reusable 1080×1920 split-screen Reel starter ([preset.json](file:///k:/Big%20Things/VidEditor/presets/tenglish-split-reel/preset.json), [reel-template.html](file:///k:/Big%20Things/VidEditor/presets/tenglish-split-reel/reel-template.html), parameterized `compositions/`, and [audio-sfx-builder.py](file:///k:/Big%20Things/VidEditor/presets/tenglish-split-reel/audio-sfx-builder.py)).
 - Save final rendered Reels to `Export/`.

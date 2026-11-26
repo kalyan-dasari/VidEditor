@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Tenglish Split Reel Preset</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #070a09;
+        --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+        --font-serif: "Instrument Serif", Georgia, serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--bg); font-family: var(--font-sans); color: #ffffff;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .video-stage { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; z-index: 1; }
+      video.clip { width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 25%; }
+      .scrim-top { position: absolute; inset: 0 0 auto 0; height: 210px; background: linear-gradient(to bottom, rgba(7, 10, 9, 0.88), transparent); z-index: 2; pointer-events: none; }
+      .scrim-bottom { position: absolute; inset: 920px 0 0 0; background: linear-gradient(to bottom, transparent, rgba(7, 10, 9, 0.8) 28%, rgba(7, 10, 9, 0.94)); z-index: 2; pointer-events: none; }
+      .overlay-layer { z-index: 5; pointer-events: none; }
+      .glitch-layer { z-index: 8; pointer-events: none; }
+      .caption-beat {
+        position: absolute; top: 1000px !important; left: 110px !important; right: auto !important; bottom: auto !important;
+        width: 860px !important; height: auto !important; z-index: 7;
+        display: flex; flex-wrap: wrap; align-items: center; align-content: flex-start; justify-content: center;
+        gap: 12px 14px; text-align: center; pointer-events: none;
+      }
+      .cw { display: inline-block; font-size: 52px; font-weight: 800; line-height: 1.18; letter-spacing: -0.02em; color: #ffffff; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.9); }
+      .cw.serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 62px; color: #f8fafc; }
+      .cw.pill-green { padding: 6px 20px 8px; border-radius: 14px; background: #15803d; color: #ffffff; font-size: 50px; font-weight: 900; text-transform: uppercase; text-shadow: none; }
+      .cw.pill-gold { padding: 6px 20px 8px; border-radius: 14px; background: #f59e0b; color: #070a09; font-size: 50px; font-weight: 900; text-transform: uppercase; text-shadow: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+      <audio id="master-audio" src="assets/master-mix.wav" data-start="0" data-duration="15" data-track-index="5"></audio>
+      <div class="video-stage">
+        <video id="vid-1" class="clip" src="assets/seg1.mp4" data-start="0" data-duration="15" data-track-index="0" data-layout-allow-overflow muted playsinline></video>
+      </div>
+      <div class="scrim-top"></div>
+      <div class="scrim-bottom"></div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

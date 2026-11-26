@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #glitch-root { position: relative; width: 1080px; height: 1920px; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      .glitch-slice { position: absolute; left: 0; width: 1080px; background: rgba(34, 197, 94, 0.42); opacity: 0; }
+      .glitch-flash { position: absolute; inset: 0; background: rgba(255, 255, 255, 0.3); opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="glitch-root" data-composition-id="glitch-pivot" data-start="0" data-duration="0.26" data-width="1080" data-height="1920">
+      <div id="glitch-layer" class="clip" data-start="0" data-duration="0.26" data-layout-allow-overflow>
+        <div id="gl-flash" class="glitch-flash"></div>
+        <div id="gl-s1" class="glitch-slice" style="top: 180px; height: 90px"></div>
+        <div id="gl-s2" class="glitch-slice" style="top: 560px; height: 140px"></div>
+        <div id="gl-s3" class="glitch-slice" style="top: 1020px; height: 110px"></div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#gl-flash", { opacity: 0 }, { opacity: 0.75, duration: 0.08, ease: "power2.in" }, 0.04);
+      tl.to("#gl-flash", { opacity: 0, duration: 0.12, ease: "power2.out" }, 0.14);
+      tl.fromTo("#gl-s1", { x: -40, opacity: 0 }, { x: 48, opacity: 0.9, duration: 0.1, ease: "none" }, 0.02);
+      tl.fromTo("#gl-s2", { x: 55, opacity: 0 }, { x: -60, opacity: 0.9, duration: 0.12, ease: "none" }, 0.04);
+      tl.fromTo("#gl-s3", { x: -30, opacity: 0 }, { x: 38, opacity: 0.85, duration: 0.12, ease: "none" }, 0.06);
+      tl.to(["#gl-s1", "#gl-s2", "#gl-s3"], { opacity: 0, duration: 0.06 }, 0.2);
+      window.__timelines["glitch-pivot"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

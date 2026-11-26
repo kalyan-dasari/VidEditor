@@ -3,27 +3,37 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>Avengers Doomsday — RDJ Clue Decode (15s)</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;700;800;900&display=swap"
-      rel="stylesheet"
-    />
+    <title>VidEditor — Ready for Next Reel</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {
         --bg: #070a09;
+        --ink: #ffffff;
+        --emerald: #22c55e;
         --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
-        --font-serif: "Instrument Serif", Georgia, serif;
       }
-
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920" />
+  <title>Avengers Doomsday — RDJ Clue Decode (15s)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@500;700;800;900&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <style>
+    :root {
+      --bg: #070a09;
+      --card: #0e1412;
+      --emerald: #22c55e;
+      --emerald-deep: #15803d;
+      --gold: #f59e0b;
+      --ink: #ffffff;
+      --muted: #cbd5e1;
+      --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+      --font-serif: "Instrument Serif", Georgia, serif;
+    }
       html,
       body {
         width: 1080px;
@@ -31,147 +41,27 @@
         overflow: hidden;
         background: var(--bg);
         font-family: var(--font-sans);
-        color: #ffffff;
+        color: var(--ink);
       }
-
       #root {
         position: relative;
         width: 1080px;
         height: 1920px;
-        overflow: hidden;
-        background: var(--bg);
-      }
-
-      .clip {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-      }
-
-      .video-stage {
-        position: absolute;
-        inset: 0;
-        width: 1080px;
-        height: 1920px;
-        overflow: hidden;
-        z-index: 1;
-      }
-
-      video.clip {
-        width: 1080px;
-        height: 1920px;
-        object-fit: cover;
-        transform-origin: 50% 25%;
-      }
-
-      .scrim-top {
-        position: absolute;
-        inset: 0 0 auto 0;
-        height: 210px;
-        background: linear-gradient(to bottom, rgba(7, 10, 9, 0.88) 0%, rgba(7, 10, 9, 0) 100%);
-        z-index: 2;
-        pointer-events: none;
-      }
-
-      .scrim-bottom {
-        position: absolute;
-        inset: 960px 0 0 0;
-        background: linear-gradient(
-          to bottom,
-          rgba(7, 10, 9, 0) 0%,
-          rgba(7, 10, 9, 0.78) 28%,
-          rgba(7, 10, 9, 0.92) 100%
-        );
-        z-index: 2;
-        pointer-events: none;
-      }
-
-      .overlay-layer {
-        z-index: 5;
-        pointer-events: none;
-      }
-
-      /* Glitch Tear Pivot (8.44s - 8.70s) */
-      #glitch-pivot {
-        z-index: 8;
-        pointer-events: none;
-      }
-
-      .glitch-slice {
-        position: absolute;
-        left: 0;
-        width: 1080px;
-        background: rgba(34, 197, 94, 0.42);
-        opacity: 0;
-      }
-
-      .glitch-flash {
-        position: absolute;
-        inset: 0;
-        background: rgba(255, 255, 255, 0.3);
-        opacity: 0;
-      }
-
-      /* Kinetic Tenglish Caption Stage — safely inside TikTok/Reels/Shorts safe box */
-      .caption-beat {
-        position: absolute;
-        inset: 1030px 150px auto 72px;
-        width: auto;
-        height: auto;
-        z-index: 7;
         display: flex;
-        flex-wrap: wrap;
         align-items: center;
         justify-content: center;
-        gap: 12px 14px;
+        background: radial-gradient(circle at 50% 45%, rgba(34, 197, 94, 0.14), transparent 65%), var(--bg);
+      }
+      .clip {
+        position: relative;
+        width: 880px;
         text-align: center;
-        pointer-events: none;
       }
-
-      .cw {
-        display: inline-block;
-        font-size: 56px;
+      #title {
+        font-size: 64px;
         font-weight: 800;
-        line-height: 1.18;
         letter-spacing: -0.02em;
-        color: #ffffff;
-        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.88);
-      }
-
-      .cw.serif {
-        font-family: var(--font-serif);
-        font-style: italic;
-        font-weight: 400;
-        font-size: 66px;
-        color: #f8fafc;
-        letter-spacing: 0.01em;
-      }
-
-      .cw.pill-green {
-        padding: 6px 20px 8px;
-        border-radius: 14px;
-        background: #15803d;
-        color: #ffffff;
-        font-size: 54px;
-        font-weight: 900;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        text-shadow: none;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-      }
-
-      .cw.pill-gold {
-        padding: 6px 20px 8px;
-        border-radius: 14px;
-        background: #f59e0b;
-        color: #070a09;
-        font-size: 54px;
-        font-weight: 900;
-        letter-spacing: 0.02em;
-        text-transform: uppercase;
-        text-shadow: none;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+        color: var(--ink);
       }
     </style>
   </head>
@@ -180,214 +70,161 @@
       id="root"
       data-composition-id="main"
       data-start="0"
-      data-duration="15"
+      data-duration="5"
       data-width="1080"
       data-height="1920"
       data-fps="30"
     >
-      <audio id="master-audio" src="assets/master-mix.wav" data-start="0" data-duration="15" data-track-index="5"></audio>
-
-      <div class="video-stage">
-        <video
-          id="vid-hook"
-          class="clip"
-          src="assets/seg1-hook.mp4"
-          data-start="0"
-          data-duration="8.58"
-          data-track-index="0"
-          data-layout-allow-overflow
-          muted
-          playsinline
-        ></video>
-        <video
-          id="vid-clue"
-          class="clip"
-          src="assets/seg2-clue.mp4"
-          data-start="8.58"
-          data-duration="3.44"
-          data-track-index="0"
-          data-layout-allow-overflow
-          muted
-          playsinline
-        ></video>
-        <video
-          id="vid-cta"
-          class="clip"
-          src="assets/seg3-cta.mp4"
-          data-start="12.02"
-          data-duration="2.98"
-          data-track-index="0"
-          data-layout-allow-overflow
-          muted
-          playsinline
-        ></video>
-      </div>
-
-      <div class="scrim-top"></div>
-      <div class="scrim-bottom"></div>
-
-      <!-- Modular Sub-Compositions -->
-      <div
-        id="comp-hook"
-        class="clip overlay-layer"
-        data-composition-src="compositions/hook-header.html"
-        data-start="0"
-        data-duration="8.58"
-        data-track-index="1"
-      ></div>
-      <div
-        id="comp-boris"
-        class="clip overlay-layer"
-        data-composition-src="compositions/boris-card.html"
-        data-start="8.58"
-        data-duration="3.44"
-        data-track-index="1"
-      ></div>
-      <div
-        id="comp-cta"
-        class="clip overlay-layer"
-        data-composition-src="compositions/cta-card.html"
-        data-start="12.02"
-        data-duration="2.98"
-        data-track-index="1"
-      ></div>
-
-      <!-- Glitch Pivot (8.44s - 8.70s) -->
-      <div id="glitch-pivot" class="clip" data-start="8.44" data-duration="0.26" data-track-index="4">
-        <div id="gl-flash" class="glitch-flash"></div>
-        <div id="gl-s1" class="glitch-slice" style="top: 180px; height: 90px"></div>
-        <div id="gl-s2" class="glitch-slice" style="top: 560px; height: 140px"></div>
-        <div id="gl-s3" class="glitch-slice" style="top: 1020px; height: 110px"></div>
-      </div>
-
-      <!-- Kinetic Tenglish Captions (Dim-to-Lit Word Progression + Beat Entrance) -->
-      <div id="cap-1" class="clip caption-beat" data-start="0" data-duration="1.80" data-track-index="3">
-        <span class="cw" id="w1">Mava</span>
-        <span class="cw" id="w2">ninna</span>
-        <span class="cw" id="w3">aithe</span>
-        <span class="cw pill-green" id="w4">RDJ</span>
-      </div>
-
-      <div id="cap-2" class="clip caption-beat" data-start="1.80" data-duration="1.36" data-track-index="3">
-        <span class="cw" id="w5">oka</span>
-        <span class="cw" id="w6">photo</span>
-        <span class="cw serif" id="w7">share chesadu</span>
-      </div>
-
-      <div id="cap-3" class="clip caption-beat" data-start="3.16" data-duration="1.68" data-track-index="3">
-        <span class="cw" id="w8">Indulo</span>
-        <span class="cw" id="w9">chala</span>
-        <span class="cw pill-gold" id="w10">Easter Eggs</span>
-        <span class="cw" id="w11">unnayi</span>
-      </div>
-
-      <div id="cap-4" class="clip caption-beat" data-start="4.84" data-duration="1.70" data-track-index="3">
-        <span class="cw" id="w12">Andulone</span>
-        <span class="cw pill-green" id="w13">Hidden Details</span>
-        <span class="cw" id="w14">kuda unnayi</span>
-      </div>
-
-      <div id="cap-5" class="clip caption-beat" data-start="6.54" data-duration="2.04" data-track-index="3">
-        <span class="cw" id="w15">So ee photo ni</span>
-        <span class="cw pill-green" id="w16">Decode</span>
-        <span class="cw serif" id="w17">cheddam!</span>
-      </div>
-
-      <div id="cap-6" class="clip caption-beat" data-start="8.58" data-duration="1.16" data-track-index="3">
-        <span class="cw" id="w18">Doomsday lo</span>
-        <span class="cw" id="w19">matram</span>
-        <span class="cw pill-gold" id="w20">Boris</span>
-      </div>
-
-      <div id="cap-7" class="clip caption-beat" data-start="9.74" data-duration="2.28" data-track-index="3">
-        <span class="cw" id="w21">character</span>
-        <span class="cw pill-green" id="w22">Dr. Strange</span>
-        <span class="cw serif" id="w23">play cheyabothunnadu!</span>
-      </div>
-
-      <div id="cap-8" class="clip caption-beat" data-start="12.02" data-duration="2.98" data-track-index="3">
-        <span class="cw" id="w24">So meeku</span>
-        <span class="cw serif" id="w25">em anipisthe</span>
-        <span class="cw" id="w26">kinda</span>
-        <span class="cw pill-gold" id="w27">Comment Box</span>
-        <span class="cw" id="w28">lo rayandi!</span>
-      </div>
+      <h1 id="title" class="clip" data-start="0" data-duration="5" data-track-index="0">
+        VidEditor Ready
+      </h1>
+      <div id="btn-send" class="comment-send">Send ↑</div>
+    </div>
+    <!-- Kinetic Tenglish Captions (Whisper Word-Synced) -->
+    <div id="cap-1" class="clip caption-beat" data-start="0" data-duration="1.80" data-track-index="3">
+      <span class="cw" id="w1">Mava</span>
+      <span class="cw" id="w2">ninna</span>
+      <span class="cw" id="w3">aithe</span>
+      <span class="cw pill-green" id="w4">RDJ</span>
+    </div>
+      tl.fromTo("#title", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out" }, 0);
+    <div id="cap-5" class="clip caption-beat" data-start="6.54" data-duration="2.04" data-track-index="3">
+      <span class="cw" id="w15">So ee photo ni</span>
+      <span class="cw pill-green" id="w16">Decode</span>
+      <span class="cw serif" id="w17">cheddam!</span>
     </div>
 
-    <script>
-      window.__timelines = window.__timelines || {};
-      const tl = gsap.timeline({ paused: true });
+    <div id="cap-6" class="clip caption-beat" data-start="8.58" data-duration="1.16" data-track-index="3">
+      <span class="cw" id="w18">Doomsday lo</span>
+      <span class="cw" id="w19">matram</span>
+      <span class="cw pill-gold" id="w20">Boris</span>
+    </div>
 
-      // Video camera dolly & settle
-      tl.fromTo("#vid-hook", { scale: 1.0 }, { scale: 1.06, duration: 3.16, ease: "none" }, 0);
-      tl.fromTo("#vid-hook", { scale: 1.06 }, { scale: 1.1, duration: 5.42, ease: "none", immediateRender: false }, 3.16);
-      tl.fromTo("#vid-cta", { scale: 1.05 }, { scale: 1.0, duration: 0.35, ease: "power3.out" }, 12.02);
+    <div id="cap-7" class="clip caption-beat" data-start="9.74" data-duration="0.94" data-track-index="3">
+      <span class="cw" id="w21">character</span>
+      <span class="cw pill-green" id="w22">Dr. Strange</span>
+    </div>
 
-      // Glitch pivot
-      tl.fromTo("#gl-flash", { opacity: 0 }, { opacity: 0.75, duration: 0.08, ease: "power2.in" }, 8.48);
-      tl.to("#gl-flash", { opacity: 0, duration: 0.12, ease: "power2.out" }, 8.58);
-      tl.fromTo("#gl-s1", { x: -40, opacity: 0 }, { x: 48, opacity: 0.9, duration: 0.1, ease: "none" }, 8.46);
-      tl.fromTo("#gl-s2", { x: 55, opacity: 0 }, { x: -60, opacity: 0.9, duration: 0.12, ease: "none" }, 8.48);
-      tl.fromTo("#gl-s3", { x: -30, opacity: 0 }, { x: 38, opacity: 0.85, duration: 0.12, ease: "none" }, 8.5);
-      tl.to(["#gl-s1", "#gl-s2", "#gl-s3"], { opacity: 0, duration: 0.06 }, 8.64);
+    <div id="cap-8" class="clip caption-beat" data-start="10.68" data-duration="1.34" data-track-index="3">
+      <span class="cw serif" id="w23">play cheyabothunnadu!</span>
+    </div>
 
-      // Phrase-beat snappy entrances (entire phrase legible >= 1.1s) + karaoke highlight pop
-      const beatStarts = [
-        ["#cap-1", 0.0],
-        ["#cap-2", 1.8],
-        ["#cap-3", 3.16],
-        ["#cap-4", 4.84],
-        ["#cap-5", 6.54],
-        ["#cap-6", 8.58],
-        ["#cap-7", 9.74],
-        ["#cap-8", 12.02],
-      ];
-      beatStarts.forEach(([sel, t]) => {
-        tl.fromTo(sel, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.16, ease: "power3.out" }, t);
-      });
+    <div id="cap-9" class="clip caption-beat" data-start="12.02" data-duration="1.13" data-track-index="3">
+      <span class="cw" id="w24">So meeku</span>
+      <span class="cw serif" id="w25">em anipisthe</span>
+    </div>
 
-      // Dim-to-lit word progression (all words readable from beat start, illuminating on cue)
-      const wordCues = [
-        ["#w1", 0.0],
-        ["#w2", 0.34],
-        ["#w3", 0.7],
-        ["#w4", 1.0],
-        ["#w5", 1.8],
-        ["#w6", 2.1],
-        ["#w7", 2.48],
-        ["#w8", 3.16],
-        ["#w9", 3.6],
-        ["#w10", 3.92],
-        ["#w11", 4.45],
-        ["#w12", 4.84],
-        ["#w13", 5.38],
-        ["#w14", 6.0],
-        ["#w15", 6.54],
-        ["#w16", 7.65],
-        ["#w17", 8.05],
-        ["#w18", 8.58],
-        ["#w19", 8.92],
-        ["#w20", 9.24],
-        ["#w21", 9.74],
-        ["#w22", 10.0],
-        ["#w23", 10.6],
-        ["#w24", 12.02],
-        ["#w25", 12.38],
-        ["#w26", 12.95],
-        ["#w27", 13.3],
-        ["#w28", 13.9],
-      ];
-      wordCues.forEach(([sel, t]) => {
-        tl.fromTo(
-          sel,
-          { opacity: 0.45, scale: 0.96 },
-          { opacity: 1.0, scale: 1.0, duration: 0.12, ease: "power2.out" },
-          t
-        );
-      });
+    <div id="cap-10" class="clip caption-beat" data-start="13.15" data-duration="1.85" data-track-index="3">
+      <span class="cw" id="w26">kinda</span>
+      <span class="cw pill-gold" id="w27">Comment Box</span>
+      <span class="cw" id="w28">lo rayandi!</span>
+    </div>
+  </div>
 
-      window.__timelines["main"] = tl;
-      tl.seek(0);
-    </script>
-  </body>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    // 1. Video camera energy (subtle dolly punch-ins)
+    tl.fromTo("#vid-hook", { scale: 1.0 }, { scale: 1.06, duration: 3.16, ease: "none" }, 0);
+    tl.fromTo("#vid-hook", { scale: 1.06 }, { scale: 1.1, duration: 5.42, ease: "none" }, 3.16);
+    tl.fromTo("#vid-cta", { scale: 1.05 }, { scale: 1.0, duration: 0.35, ease: "power3.out" }, 12.02);
+
+    // 2. Hook header & clue badge entrance
+    tl.fromTo("#hook-header", { opacity: 0, y: -28 }, { opacity: 1, y: 0, duration: 0.25, ease: "power4.out" }, 0.04);
+    tl.fromTo("#clue-badge", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(1.5)" }, 3.16);
+
+    // 3. Glitch pivot around 8.44s - 8.70s
+    tl.fromTo("#gl-flash", { opacity: 0 }, { opacity: 0.75, duration: 0.08, ease: "power2.in" }, 8.48);
+    tl.to("#gl-flash", { opacity: 0, duration: 0.12, ease: "power2.out" }, 8.58);
+    tl.fromTo("#gl-s1", { x: -40, opacity: 0 }, { x: 48, opacity: 0.9, duration: 0.1, ease: "none" }, 8.46);
+    tl.fromTo("#gl-s2", { x: 55, opacity: 0 }, { x: -60, opacity: 0.9, duration: 0.12, ease: "none" }, 8.48);
+    tl.fromTo("#gl-s3", { x: -30, opacity: 0 }, { x: 38, opacity: 0.85, duration: 0.12, ease: "none" }, 8.5);
+    tl.to(["#gl-s1", "#gl-s2", "#gl-s3"], { opacity: 0, duration: 0.06 }, 8.64);
+
+    // 4. Diagonal 3-band wipe (8.58s - 8.88s)
+    tl.fromTo("#wb-1", { x: 0 }, { x: 1850, duration: 0.28, ease: "power2.inOut" }, 8.58);
+    tl.fromTo("#wb-2", { x: 0 }, { x: 1850, duration: 0.28, ease: "power2.inOut" }, 8.61);
+    tl.fromTo("#wb-3", { x: 0 }, { x: 1850, duration: 0.28, ease: "power2.inOut" }, 8.64);
+
+    // 5. Clue #1 Motion Graphic Card (8.58s - 12.02s)
+    tl.fromTo("#mg-eye", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, 8.74);
+    tl.fromTo("#mg-card", { opacity: 0, scale: 0.94, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "power4.out" }, 8.78);
+    tl.fromTo("#box-boris", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, 8.85);
+    tl.fromTo("#box-strange", { opacity: 0.2, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(1.4)" }, 9.7);
+    tl.fromTo("#mandala-svg", { rotation: 0 }, { rotation: 180, duration: 3.2, ease: "none" }, 8.75);
+    tl.fromTo("#mg-sub", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 10.68);
+
+    // 6. CTA Header & Interactive Comment Typewriter (12.02s - 15.00s)
+    tl.fromTo("#cta-top", { opacity: 0, y: -18 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 12.04);
+    tl.fromTo("#cta-comment-box", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.26, ease: "power4.out" }, 12.08);
+    tl.fromTo("#btn-send", { scale: 0.9 }, { scale: 1.06, duration: 0.16, ease: "back.out(1.6)" }, 14.35);
+    tl.to("#btn-send", { scale: 1.0, duration: 0.12 }, 14.52);
+
+    // Deterministic typing effect driven by timeline progress
+    const theoryText = "DOCTOR STRANGE";
+    const typedEl = document.getElementById("typed-theory");
+    const caretEl = document.getElementById("typed-caret");
+    const typeState = { chars: 0 };
+    tl.to(
+      typeState,
+      {
+        chars: theoryText.length,
+        duration: 1.5,
+        ease: "none",
+        onUpdate: () => {
+          const n = Math.floor(typeState.chars);
+          typedEl.textContent = theoryText.slice(0, n);
+        },
+      },
+      12.5
+    );
+    tl.fromTo(caretEl, { opacity: 1 }, { opacity: 0.2, duration: 0.25, repeat: 6, yoyo: true, ease: "none" }, 12.4);
+
+    // 7. Word-synced kinetic caption animations (exact Whisper timings)
+    const wordCues = [
+      ["#w1", 0.0],
+      ["#w2", 0.36],
+      ["#w3", 0.72],
+      ["#w4", 1.0],
+      ["#w5", 1.8],
+      ["#w6", 2.12],
+      ["#w7", 2.52],
+      ["#w8", 3.16],
+      ["#w9", 3.64],
+      ["#w10", 3.96],
+      ["#w11", 4.62],
+      ["#w12", 4.84],
+      ["#w13", 5.42],
+      ["#w14", 6.08],
+      ["#w15", 6.54],
+      ["#w16", 7.86],
+      ["#w17", 8.22],
+      ["#w18", 8.58],
+      ["#w19", 9.0],
+      ["#w20", 9.38],
+      ["#w21", 9.74],
+      ["#w22", 10.02],
+      ["#w23", 10.68],
+      ["#w24", 12.02],
+      ["#w25", 12.44],
+      ["#w26", 13.15],
+      ["#w27", 13.55],
+      ["#w28", 14.22],
+    ];
+
+    wordCues.forEach(([sel, t]) => {
+      tl.fromTo(
+        sel,
+        { opacity: 0, y: 12, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "power3.out" },
+        t
+      );
+    });
+
+    window.__timelines["main"] = tl;
+    tl.seek(0);
+  </script>
+</body>
+
 </html>

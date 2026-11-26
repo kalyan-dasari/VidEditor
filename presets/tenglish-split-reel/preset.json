@@ -1,0 +1,41 @@
+{
+  "name": "tenglish-split-reel",
+  "description": "1080x1920 30fps vertical Reel preset: dead-air-trimmed split-screen talking head, top hook bar, diagonal-wipe HyperFrames clue cards, glitch pivot, typing CTA bar, dual-font Tenglish captions, and -14 LUFS 3-layer audio mix.",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "quality": "delivery"
+  },
+  "palette": {
+    "bg": "#070A09",
+    "surface": "#0E1613",
+    "primary": "#22C55E",
+    "primaryDeep": "#15803D",
+    "accent": "#F59E0B",
+    "ink": "#FFFFFF",
+    "muted": "#CBD5E1"
+  },
+  "typography": {
+    "sans": "Inter",
+    "serifItalic": "Instrument Serif",
+    "captionSizePx": 52,
+    "serifSizePx": 62,
+    "pillSizePx": 50,
+    "minUiTypePx": 28
+  },
+  "layout": {
+    "captionTopPx": 1000,
+    "captionLeftPx": 110,
+    "captionWidthPx": 860,
+    "ctaBoxTopPx": 1245,
+    "topCardHeightPx": 760
+  },
+  "audio": {
+    "targetLufs": -14.0,
+    "maxLra": 3.5,
+    "truePeakDb": -0.8,
+    "bgmBpm": 96,
+    "layers": ["trimmed-dialogue", "subtle-96bpm-pulse", "synced-ui-sfx"]
+  }
+}
