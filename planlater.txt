@@ -5,4 +5,5 @@ Tarun speaks
 Chithra
 
 1.able to generate a full videos using the stickman free opensource
-2.
+2.making full videos like shorts narration with filmoji Face
+3. 
