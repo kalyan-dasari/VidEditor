@@ -6,4 +6,5 @@ Chithra
 
 1.able to generate a full videos using the stickman free opensource
 2.making full videos like shorts narration with filmoji Face
-3. 
+3. make cartoonated v for educational purposes with voiceover narration, storytelling with engaging animation effects and sound effects for kids ideos
+4.
