@@ -3,3 +3,6 @@ Face fimoji
 Cartoonize
 Tarun speaks
 Chithra
+
+1.able to generate a full videos using the stickman free opensource
+2.
