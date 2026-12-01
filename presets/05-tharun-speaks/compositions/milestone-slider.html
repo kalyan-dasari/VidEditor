@@ -26,7 +26,7 @@
       .wrap { position: relative; width: 1080px; height: 1920px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 72px; }
       .track { position: relative; width: 920px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); }
       .fill { position: absolute; left: 0; top: 0; height: 10px; width: 460px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #4ade80); box-shadow: 0 0 24px #4ade80; }
-      .dot { position: absolute; top: 50%; left: 460px; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 999px; background: #38bdf8; border: 4px solid #ffffff; box-shadow: 0 0 28px #38bdf8; }
+      .dot { position: absolute; top: -11px; left: -16px; width: 32px; height: 32px; border-radius: 999px; background: #38bdf8; border: 4px solid #ffffff; box-shadow: 0 0 28px #38bdf8; }
       .labels { width: 920px; display: flex; justify-content: space-between; margin-top: 34px; font-size: 32px; font-weight: 800; color: #e2e8f0; }
       .tags { width: 920px; display: flex; justify-content: space-between; margin-top: 28px; }
       .tag { padding: 12px 20px; border-radius: 999px; font-size: 28px; font-weight: 800; }
@@ -64,8 +64,8 @@
 
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
-      tl.fromTo("#sl-fill", { width: 0 }, { width: 460, duration: 0.45, ease: "power3.out" }, 0.1);
-      tl.fromTo("#sl-dot", { left: 0, scale: 0.6 }, { left: 460, scale: 1, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#sl-fill", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power3.out", transformOrigin: "0% 50%" }, 0.1);
+      tl.fromTo("#sl-dot", { x: 0, scale: 0.6 }, { x: 460, scale: 1, duration: 0.45, ease: "power3.out" }, 0.1);
       tl.fromTo(["#t-l", "#t-m", "#t-r"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, stagger: 0.18, ease: "back.out(1.4)" }, 0.35);
       window.__timelines["milestone-slider"] = tl;
       tl.seek(0);
