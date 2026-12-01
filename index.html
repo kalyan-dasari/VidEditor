@@ -3,63 +3,19 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=1080, height=1920" />
-    <title>VidEditor — Ready for Next Reel</title>
+    <title>VidEditor — Ready</title>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      :root {
-        --bg: #070a09;
-        --ink: #ffffff;
-        --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        width: 1080px;
-        height: 1920px;
-        overflow: hidden;
-        background: var(--bg);
-        font-family: var(--font-sans);
-        color: var(--ink);
-      }
-      #root {
-        position: relative;
-        width: 1080px;
-        height: 1920px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        background: radial-gradient(circle at 50% 45%, rgba(34, 197, 94, 0.14), transparent 65%), var(--bg);
-      }
-      .clip {
-        position: relative;
-        width: 880px;
-        text-align: center;
-      }
-      #title {
-        font-size: 64px;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-        color: var(--ink);
-      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #070a09; font-family: "Inter", "Segoe UI", sans-serif; color: #ffffff; }
+      #root { position: relative; width: 1080px; height: 1920px; display: flex; align-items: center; justify-content: center; }
+      .clip { position: relative; width: 880px; text-align: center; }
+      #title { font-size: 64px; font-weight: 800; }
     </style>
   </head>
   <body>
-    <div
-      id="root"
-      data-composition-id="main"
-      data-start="0"
-      data-duration="5"
-      data-width="1080"
-      data-height="1920"
-      data-fps="30"
-    >
-      <h1 id="title" class="clip" data-start="0" data-duration="5" data-track-index="0">
-        VidEditor Ready
-      </h1>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5" data-width="1080" data-height="1920" data-fps="30">
+      <h1 id="title" class="clip" data-start="0" data-duration="5" data-track-index="0">VidEditor Ready</h1>
     </div>
     <script>
       window.__timelines = window.__timelines || {};

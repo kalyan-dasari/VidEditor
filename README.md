@@ -20,6 +20,7 @@ npx hyperframes clean --snapshots
 ### Step 2: Add Your Input
 - **Camera / Screen Recording:** Drop your new `.mp4` / `.mov` into `Raw Footage/`.
 - **Faceless / Voiceover Video (Stickman, Cartoon, Fimoji):** Leave `Raw Footage/` empty — you only need a topic or script.
+- **CapCut Overlays Only (Lowest Token Cost):** See [CAPCUT-OVERLAYS.md](file:///k:/Big%20Things/VidEditor/CAPCUT-OVERLAYS.md) to generate transparent `.mov` / `.webm` hooks, stat cards, and motion graphics for manual editing in CapCut.
 
 ### Step 3: Pick a Style (`1`–`6`) & Generate
 Open your AI agent in `K:\Big Things\VidEditor` and use one of these prompts:

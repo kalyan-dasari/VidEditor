@@ -5,5 +5,8 @@ tools/
 Export/
 Raw Footage/
 .hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
 presets/02-stickman/director/
 presets/06-brand-avatar-chithra/avatar-assets/
