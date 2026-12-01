@@ -1,0 +1,74 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"leftMark","type":"string","label":"Left Mark","default":"0"},
+    {"id":"midMark","type":"string","label":"Center Mark","default":"5"},
+    {"id":"rightMark","type":"string","label":"Right Mark","default":"10+"},
+    {"id":"leftTag","type":"string","label":"Left Tag","default":"Low Credibility"},
+    {"id":"midTag","type":"string","label":"Center Tag","default":"High Credibility"},
+    {"id":"rightTag","type":"string","label":"Right Tag","default":"Time Waste"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #040a18; font-family: "Inter", sans-serif; color: #ffffff;
+      }
+      #slider-root { position: relative; width: 1080px; height: 1920px; background: radial-gradient(circle at 50% 45%, #0b1b3a 0%, #030712 78%); }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .wrap { position: relative; width: 1080px; height: 1920px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 0 72px; }
+      .track { position: relative; width: 920px; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.25); }
+      .fill { position: absolute; left: 0; top: 0; height: 10px; width: 460px; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #4ade80); box-shadow: 0 0 24px #4ade80; }
+      .dot { position: absolute; top: 50%; left: 460px; transform: translate(-50%, -50%); width: 32px; height: 32px; border-radius: 999px; background: #38bdf8; border: 4px solid #ffffff; box-shadow: 0 0 28px #38bdf8; }
+      .labels { width: 920px; display: flex; justify-content: space-between; margin-top: 34px; font-size: 32px; font-weight: 800; color: #e2e8f0; }
+      .tags { width: 920px; display: flex; justify-content: space-between; margin-top: 28px; }
+      .tag { padding: 12px 20px; border-radius: 999px; font-size: 28px; font-weight: 800; }
+      .tag.bad { background: rgba(239, 68, 68, 0.22); border: 1.5px solid #ef4444; color: #fca5a5; }
+      .tag.good { background: rgba(34, 197, 94, 0.22); border: 1.5px solid #22c55e; color: #86efac; }
+    </style>
+  </head>
+  <body>
+    <div id="slider-root" data-composition-id="milestone-slider" data-start="0" data-duration="3.0" data-width="1080" data-height="1920">
+      <div id="sl-layer" class="clip" data-start="0" data-duration="3.0">
+        <div class="wrap">
+          <div class="track">
+            <div id="sl-fill" class="fill"></div>
+            <div id="sl-dot" class="dot"></div>
+          </div>
+          <div class="labels">
+            <span id="v-l"></span><span id="v-m"></span><span id="v-r"></span>
+          </div>
+          <div class="tags">
+            <div id="t-l" class="tag bad"></div>
+            <div id="t-m" class="tag good"></div>
+            <div id="t-r" class="tag bad"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+      document.getElementById("v-l").textContent = vars.leftMark || "0";
+      document.getElementById("v-m").textContent = vars.midMark || "5";
+      document.getElementById("v-r").textContent = vars.rightMark || "10+";
+      document.getElementById("t-l").textContent = "✕ " + (vars.leftTag || "Low Credibility");
+      document.getElementById("t-m").textContent = "✓ " + (vars.midTag || "High Credibility");
+      document.getElementById("t-r").textContent = "✕ " + (vars.rightTag || "Time Waste");
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#sl-fill", { width: 0 }, { width: 460, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo("#sl-dot", { left: 0, scale: 0.6 }, { left: 460, scale: 1, duration: 0.45, ease: "power3.out" }, 0.1);
+      tl.fromTo(["#t-l", "#t-m", "#t-r"], { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, stagger: 0.18, ease: "back.out(1.4)" }, 0.35);
+      window.__timelines["milestone-slider"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
