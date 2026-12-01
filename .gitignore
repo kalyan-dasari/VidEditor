@@ -1,0 +1,9 @@
+.venv/
+.cache/
+.tmp/
+tools/
+Export/
+Raw Footage/
+.hyperframes/
+presets/02-stickman/director/
+presets/06-brand-avatar-chithra/avatar-assets/

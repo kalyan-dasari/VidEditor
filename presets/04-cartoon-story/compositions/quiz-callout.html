@@ -1,0 +1,54 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"badge","type":"string","label":"Badge","default":"FUN FACT!"},
+    {"id":"headline","type":"string","label":"Headline","default":"Blue light bounces 10x more than red!"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Nunito:wght@800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; font-family: "Nunito", sans-serif; }
+      #quiz-root { position: relative; width: 1080px; height: 1920px; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      .card {
+        position: absolute; top: 760px; left: 90px; width: 900px; padding: 38px 44px;
+        border-radius: 36px; background: #fffbeb; border: 6px solid #0f172a;
+        box-shadow: 0 14px 0 #0f172a; text-align: center;
+      }
+      .badge {
+        display: inline-block; padding: 10px 26px; border-radius: 999px; background: #fb7185;
+        color: #ffffff; border: 4px solid #0f172a; font-family: "Fredoka", sans-serif; font-size: 32px; margin-bottom: 18px;
+      }
+      .headline { font-size: 48px; font-weight: 800; color: #0f172a; line-height: 1.2; }
+    </style>
+  </head>
+  <body>
+    <div id="quiz-root" data-composition-id="quiz-callout" data-start="0" data-duration="3.5" data-width="1080" data-height="1920">
+      <div id="quiz-wrap" class="clip" data-start="0" data-duration="3.5">
+        <div id="q-card" class="card">
+          <div id="q-badge" class="badge"></div>
+          <div id="q-head" class="headline"></div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+      document.getElementById("q-badge").textContent = vars.badge || "FUN FACT!";
+      document.getElementById("q-head").textContent = vars.headline || "Blue light bounces 10x more than red!";
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#q-card", { opacity: 0, scale: 0.8, y: 40 }, { opacity: 1, scale: 1, y: 0, duration: 0.34, ease: "back.out(1.6)" }, 0.05);
+      window.__timelines["quiz-callout"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

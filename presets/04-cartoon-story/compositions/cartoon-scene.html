@@ -1,0 +1,116 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"lessonTitle","type":"string","label":"Lesson Title","default":"Why Is The Sky Blue?"},
+    {"id":"speechText","type":"string","label":"Bubble Text","default":"Sunlight scatters tiny blue waves!"},
+    {"id":"sceneMood","type":"string","label":"Mood Color","default":"#38BDF8"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #38bdf8; font-family: "Nunito", "Segoe UI", sans-serif; color: #0f172a;
+      }
+      #story-root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      .sky {
+        position: absolute; inset: 0;
+        background: linear-gradient(180deg, #0ea5e9 0%, #7dd3fc 62%, #e0f2fe 100%);
+      }
+      .sun {
+        position: absolute; top: 180px; right: 140px; width: 170px; height: 170px; border-radius: 999px;
+        background: #facc15; border: 10px solid #fef08a; box-shadow: 0 0 60px rgba(250, 204, 21, 0.7);
+      }
+      .cloud {
+        position: absolute; width: 280px; height: 96px; border-radius: 999px;
+        background: #ffffff; box-shadow: 0 12px 24px rgba(14, 165, 233, 0.22);
+      }
+      .cloud::before {
+        content: ""; position: absolute; top: -44px; left: 48px; width: 120px; height: 100px;
+        border-radius: 999px; background: #ffffff;
+      }
+      .cloud::after {
+        content: ""; position: absolute; top: -28px; left: 132px; width: 96px; height: 84px;
+        border-radius: 999px; background: #ffffff;
+      }
+      .hill-back {
+        position: absolute; bottom: 260px; left: -120px; width: 1320px; height: 420px;
+        border-radius: 50% 50% 0 0; background: #22c55e;
+      }
+      .hill-front {
+        position: absolute; bottom: -120px; left: -80px; width: 1240px; height: 520px;
+        border-radius: 50% 50% 0 0; background: #16a34a;
+      }
+      .title-pill {
+        position: absolute; top: 220px; left: 90px; width: 900px; padding: 24px 36px;
+        border-radius: 32px; background: #fffbeb; border: 5px solid #0f172a;
+        box-shadow: 0 12px 0 #0f172a; text-align: center;
+        font-family: "Fredoka", "Segoe UI", sans-serif; font-size: 54px; font-weight: 700; color: #0f172a;
+      }
+      .character-wrap {
+        position: absolute; bottom: 320px; left: 50%; transform: translateX(-50%);
+        width: 420px; height: 480px; display: flex; flex-direction: column; align-items: center;
+      }
+      .speech-bubble {
+        position: absolute; top: 520px; left: 110px; width: 860px; padding: 30px 38px;
+        border-radius: 34px; background: #ffffff; border: 5px solid #0f172a;
+        box-shadow: 0 10px 0 rgba(15, 23, 42, 0.9); text-align: center;
+        font-size: 44px; font-weight: 800; line-height: 1.25; color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="story-root" data-composition-id="cartoon-scene" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="scene-layer" class="clip" data-start="0" data-duration="5">
+        <div class="sky"></div>
+        <div id="c-sun" class="sun"></div>
+        <div id="c-cloud-1" class="cloud" style="top: 380px; left: 80px"></div>
+        <div id="c-cloud-2" class="cloud" style="top: 470px; right: 90px; transform: scale(0.8)"></div>
+        <div class="hill-back"></div>
+        <div class="hill-front"></div>
+        <div id="lesson-title" class="title-pill"></div>
+        <div id="speech-bubble" class="speech-bubble"></div>
+        <div id="mascot" class="character-wrap">
+          <svg width="360" height="420" viewBox="0 0 360 420" fill="none">
+            <rect x="110" y="210" width="140" height="170" rx="55" fill="#FB7185" stroke="#0F172A" stroke-width="8" />
+            <circle cx="180" cy="135" r="88" fill="#FDE68A" stroke="#0F172A" stroke-width="8" />
+            <circle cx="150" cy="122" r="12" fill="#0F172A" />
+            <circle cx="210" cy="122" r="12" fill="#0F172A" />
+            <ellipse id="mascot-mouth" cx="180" cy="164" rx="22" ry="12" fill="#0F172A" />
+            <line x1="110" y1="260" x2="54" y2="215" stroke="#0F172A" stroke-width="14" stroke-linecap="round" />
+            <line x1="250" y1="260" x2="306" y2="225" stroke="#0F172A" stroke-width="14" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <script>
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+      document.getElementById("lesson-title").textContent = vars.lessonTitle || "Why Is The Sky Blue?";
+      document.getElementById("speech-bubble").textContent = vars.speechText || "Sunlight scatters tiny blue waves!";
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#lesson-title", { opacity: 0, y: -32, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(1.6)" }, 0.08);
+      tl.fromTo("#mascot", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "back.out(1.4)" }, 0.15);
+      tl.fromTo("#speech-bubble", { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(1.5)" }, 0.45);
+      tl.to("#c-cloud-1", { x: 80, duration: 4.8, ease: "none" }, 0);
+      tl.to("#c-cloud-2", { x: -70, duration: 4.8, ease: "none" }, 0);
+      tl.to("#c-sun", { rotation: 25, duration: 5.0, ease: "none" }, 0);
+      tl.to("#mascot-mouth", { scaleY: 1.5, duration: 0.16, repeat: 18, yoyo: true, ease: "power1.inOut", transformOrigin: "50% 50%" }, 0.4);
+      window.__timelines["cartoon-scene"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

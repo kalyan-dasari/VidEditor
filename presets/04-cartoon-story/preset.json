@@ -1,0 +1,31 @@
+{
+  "id": "04-cartoon-story",
+  "name": "Cartoonated Educational Storytelling",
+  "description": "Colorful 2D layered cartoon scenes, animated characters, Edge TTS storytelling narration, educational fact/quiz popups, and playful SFX.",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "alsoSupports": "1920x1080"
+  },
+  "palette": {
+    "skyTop": "#38BDF8",
+    "skyBottom": "#BAE6FD",
+    "ground": "#4ADE80",
+    "groundDark": "#16A34A",
+    "sun": "#FACC15",
+    "accent": "#FB7185",
+    "cardBg": "#FFFBEB",
+    "ink": "#0F172A"
+  },
+  "typography": {
+    "display": "Fredoka",
+    "body": "Nunito",
+    "minUiTypePx": 30
+  },
+  "audio": {
+    "tts": "edge-tts",
+    "targetLufs": -14.0,
+    "sfx": ["boing", "pop", "sparkle", "whoosh", "chime"]
+  }
+}

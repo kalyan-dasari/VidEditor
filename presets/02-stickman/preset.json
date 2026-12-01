@@ -1,0 +1,24 @@
+{
+  "id": "02-stickman",
+  "name": "Stickman Video Director",
+  "engine": "kaomei/stickman-video-director (Code Engine B1-B8 + HyperFrames finishing)",
+  "skillPath": "presets/02-stickman/director/skills/directing-stickman-videos/SKILL.md",
+  "runtimeDir": "presets/02-stickman/director/skills/directing-stickman-videos",
+  "defaultMode": "B",
+  "codeStyles": [
+    "B1-minimal-line-art",
+    "B2-colorful-hand-drawn",
+    "B3-retro-tv",
+    "B4-survival-thriller",
+    "B5-avatar-explainer",
+    "B6-meme-story",
+    "B7-pixel-theater",
+    "B8-greek-mythology"
+  ],
+  "supportedRatios": ["9:16", "16:9"],
+  "audio": {
+    "tts": "edge-tts",
+    "captions": "whisper",
+    "targetLufs": -14.0
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "06-brand-avatar-chithra",
+  "name": "Brand Avatar — Chithra",
+  "status": "planned-awaiting-assets",
+  "assetsDir": "presets/06-brand-avatar-chithra/avatar-assets",
+  "planDoc": "presets/06-brand-avatar-chithra/PLAN.md",
+  "finishingPresets": ["01-tenglish-split-reel", "05-tharun-speaks"]
+}
