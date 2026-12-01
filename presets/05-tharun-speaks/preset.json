@@ -1,0 +1,32 @@
+{
+  "id": "05-tharun-speaks",
+  "name": "Tharun Speaks — High-Retention Explainer",
+  "description": "2.2s average shot cadence, spotlight step cards, light-gray node flowcharts, milestone sliders, conclusion checklists, and centered chest-level bold sans captions.",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "palette": {
+    "midnight": "#081838",
+    "deepNavy": "#040A18",
+    "spotlight": "#FBBF24",
+    "studioGray": "#D5D7DA",
+    "lime": "#A3E635",
+    "yellow": "#FACC15",
+    "sky": "#38BDF8",
+    "inkLight": "#FFFFFF",
+    "inkDark": "#0F172A"
+  },
+  "typography": {
+    "sans": "Inter",
+    "leadSizePx": 42,
+    "punchSizePx": 72,
+    "captionTopPx": 1040
+  },
+  "audio": {
+    "targetLufs": -12.0,
+    "maxLra": 3.0,
+    "truePeakDb": -0.8
+  }
+}

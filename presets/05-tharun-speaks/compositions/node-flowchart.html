@@ -1,0 +1,88 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"heading","type":"string","label":"Chart Title","default":"Outreach Engine"},
+    {"id":"node1","type":"string","label":"Node 1","default":"Scrapes Leads"},
+    {"id":"node2","type":"string","label":"Node 2","default":"Personalizes"},
+    {"id":"stat1","type":"string","label":"Metric 1","default":"512"},
+    {"id":"stat2","type":"string","label":"Metric 2","default":"148"},
+    {"id":"stat3","type":"string","label":"Metric 3","default":"37"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: #9ca3af; font-family: "Inter", sans-serif; color: #0f172a;
+      }
+      #flow-root {
+        position: relative; width: 1080px; height: 1920px;
+        background: radial-gradient(circle at 50% 45%, #f1f5f9 0%, #94a3b8 65%, #475569 100%);
+      }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .stage {
+        position: relative; width: 1080px; height: 1920px; padding: 260px 90px;
+        display: flex; flex-direction: column; align-items: center; gap: 52px;
+      }
+      .heading { font-size: 56px; font-weight: 900; letter-spacing: -0.02em; color: #0f172a; }
+      .node {
+        width: 680px; padding: 32px 36px; border-radius: 24px; background: rgba(255, 255, 255, 0.92);
+        border: 2px solid rgba(255, 255, 255, 1); box-shadow: 0 24px 48px rgba(15, 23, 42, 0.22);
+        text-align: center; font-size: 40px; font-weight: 800; color: #0f172a;
+      }
+      .connector { width: 6px; height: 70px; border-radius: 999px; background: #ffffff; box-shadow: 0 0 18px rgba(255, 255, 255, 0.9); }
+      .metrics { width: 840px; display: flex; gap: 22px; }
+      .metric-tile {
+        flex: 1; padding: 28px 18px; border-radius: 22px; background: rgba(255, 255, 255, 0.95);
+        box-shadow: 0 20px 40px rgba(15, 23, 42, 0.2); text-align: center;
+      }
+      .metric-num { font-size: 56px; font-weight: 900; color: #0f172a; }
+      .metric-lbl { font-size: 28px; font-weight: 700; color: #475569; margin-top: 6px; }
+    </style>
+  </head>
+  <body>
+    <div id="flow-root" data-composition-id="node-flowchart" data-start="0" data-duration="3.5" data-width="1080" data-height="1920">
+      <div id="flow-stage" class="clip" data-start="0" data-duration="3.5">
+        <div id="cam" class="stage">
+          <div id="v-head" class="heading"></div>
+          <div id="n1" class="node"></div>
+          <div id="c1" class="connector"></div>
+          <div id="n2" class="node"></div>
+          <div id="c2" class="connector"></div>
+          <div class="metrics">
+            <div class="metric-tile" id="m1"><div class="metric-num" id="v-s1"></div><div class="metric-lbl">Delivered</div></div>
+            <div class="metric-tile" id="m2"><div class="metric-num" id="v-s2"></div><div class="metric-lbl">Opened</div></div>
+            <div class="metric-tile" id="m3"><div class="metric-num" id="v-s3"></div><div class="metric-lbl">Replied</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>
+      const vars = (window.__hyperframes && window.__hyperframes.getVariables) ? window.__hyperframes.getVariables() : {};
+      document.getElementById("v-head").textContent = vars.heading || "Outreach Engine";
+      document.getElementById("n1").textContent = vars.node1 || "Scrapes Leads";
+      document.getElementById("n2").textContent = vars.node2 || "Personalizes";
+      document.getElementById("v-s1").textContent = vars.stat1 || "512";
+      document.getElementById("v-s2").textContent = vars.stat2 || "148";
+      document.getElementById("v-s3").textContent = vars.stat3 || "37";
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#v-head", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, 0.04);
+      tl.fromTo("#n1", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 0.14);
+      tl.fromTo("#c1", { scaleY: 0 }, { scaleY: 1, duration: 0.2, ease: "power2.out", transformOrigin: "50% 0%" }, 0.4);
+      tl.fromTo("#n2", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power4.out" }, 0.58);
+      tl.fromTo("#c2", { scaleY: 0 }, { scaleY: 1, duration: 0.2, ease: "power2.out", transformOrigin: "50% 0%" }, 0.85);
+      tl.fromTo(["#m1", "#m2", "#m3"], { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.24, stagger: 0.1, ease: "back.out(1.4)" }, 1.05);
+      tl.to("#cam", { scale: 1.04, y: -30, duration: 2.2, ease: "none" }, 1.1);
+      window.__timelines["node-flowchart"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
