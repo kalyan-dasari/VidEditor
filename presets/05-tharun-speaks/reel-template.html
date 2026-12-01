@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Tharun Speaks Style Preset</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;800;900&display=swap" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #040a18;
+        --lime: #a3e635;
+        --yellow: #facc15;
+        --sky: #38bdf8;
+        --font-sans: "Inter", "Segoe UI", sans-serif;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px; height: 1920px; overflow: hidden;
+        background: var(--bg); font-family: var(--font-sans); color: #ffffff;
+      }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      video.clip { width: 1080px; height: 1920px; object-fit: cover; transform-origin: 50% 35%; }
+      .caption-chest {
+        position: absolute; top: 1020px !important; left: 100px !important; width: 880px !important; height: auto !important;
+        z-index: 8; display: flex; flex-direction: column; align-items: center; text-align: center; pointer-events: none;
+      }
+      .cap-lead { font-size: 42px; font-weight: 700; color: #f8fafc; text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85); }
+      .cap-punch { font-size: 74px; font-weight: 900; letter-spacing: -0.02em; text-shadow: 0 6px 24px rgba(0, 0, 0, 0.9); }
+      .cap-punch.lime { color: var(--lime); }
+      .cap-punch.yellow { color: var(--yellow); }
+      .cap-punch.sky { color: var(--sky); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="15" data-width="1080" data-height="1920" data-fps="30">
+      <audio id="master-audio" src="assets/master-mix.wav" data-start="0" data-duration="15" data-track-index="5"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

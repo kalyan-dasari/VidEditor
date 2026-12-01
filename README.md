@@ -11,9 +11,10 @@ Do **not** delete these between video edits:
 
 | File / Folder | What It Does |
 | --- | --- |
-| `Style Reference/` | Your reference `.mp4` reels and `Master Style Sheet.md` (pacing, transitions, captions, motion, and `-14 LUFS` sound rules). |
-| `presets/tenglish-split-reel/` | Saved reusable Reel editing preset (`preset.json`, `reel-template.html`, parameterized `compositions/`, and `audio-sfx-builder.py`). |
-| `AGENTS.md` & `CLAUDE.md` | Project rules telling AI coding agents to follow `Master Style Sheet.md` and `presets/tenglish-split-reel/`. |
+| `Style Reference/` | Your reference `.mp4` reels, `Master Style Sheet.md`, and `Tharun-Speaks Style Sheet.md`. |
+| `presets/` | All 6 selectable editing styles (`tenglish-split-reel`, `02-stickman`, `03-face-fimoji`, `04-cartoon-story`, `05-tharun-speaks`, `06-brand-avatar-chithra`). |
+| `tools/` & `.venv/` | Local Python 3.13 environment on `K:\` with `rea-video`, `mediapipe`, `opencv`, `edge-tts` (keep on `K:\`). |
+| `AGENTS.md` & `CLAUDE.md` | Project rules & style selector telling AI agents how to apply each preset. |
 | `hyperframes.json`, `package.json`, `meta.json` | HyperFrames project config and npm scripts (`dev`, `check`, `render`). |
 | `README.md` | This guide. |
 | `Export/` | Where all finished `.mp4` videos are saved. Archive or move old exports whenever you want, just keep the folder. |
@@ -34,10 +35,15 @@ Clear or replace these before starting a **new** video so old clips and layers d
 ## 2. How to Edit a New Video (No Experience Needed)
 
 ### Option A — One-Prompt AI Workflow (Easiest)
-1. **Clean up the last project** (keep `Export/` and `Style Reference/`, clear `Raw Footage/`, `assets/`, `compositions/`).
-2. **Drop your new raw video** into `Raw Footage/` (or skip if making a voiceover Reel from a script/topic).
-3. **Ask your AI agent** in this workspace:
-   > *"Make a [15s / 30s / 60s] vertical 1080×1920 Reel from `Raw Footage/` using the Master Style Sheet and `tenglish-split-reel` preset. Show me the storyboard first, then export the final MP4 to `Export/`."*
+1. **Clean up the last project** (keep `Export/`, `Style Reference/`, `presets/`, `tools/`, `.venv/`; clear `Raw Footage/`, `assets/`, `compositions/`).
+2. **Drop your new raw video** into `Raw Footage/` (or skip if making a Stickman / Cartoon / Voiceover Reel).
+3. **Pick your style (`1`–`6`) and prompt your AI agent:**
+   - **Style 1 (Default Split Reel):** *"Edit `Raw Footage/` in Style 1 (Tenglish Split Reel) as a 30s Reel."*
+   - **Style 2 (Stickman):** *"Use Style 2 (`B1 Minimal Line Art` or `B5 Avatar Explainer`) to make a 45s 9:16 video on [topic]."*
+   - **Style 3 (Face Fimoji):** *"Replace the face in `Raw Footage/` with Fimoji (Style 3) and add captions."*
+   - **Style 4 (Cartoon Educational):** *"Make a 45s Cartoon Educational kids video (Style 4) explaining [topic]."*
+   - **Style 5 (Tharun Speaks):** *"Edit `Raw Footage/` in Style 5 (Tharun Speaks) with spotlight cards and flowcharts."*
+   - **Style 6 (Chithra Avatar):** Planned blueprint in `presets/06-brand-avatar-chithra/PLAN.md` (ready once Chithra's assets are added).
 4. Review the storyboard, request any caption/timing tweaks, and let it render into `Export/`.
 
 ---

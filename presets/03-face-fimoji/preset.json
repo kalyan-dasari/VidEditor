@@ -1,0 +1,19 @@
+{
+  "id": "03-face-fimoji",
+  "name": "Face Replace & Fimoji Narration",
+  "description": "Two-mode cartoon face preset: (A) track & replace speaker face in raw footage using MediaPipe FaceLandmarker + OpenCV, or (B) voiceover-only Fimoji presenter inside HyperFrames.",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "modes": {
+    "raw-face-replace": "presets/03-face-fimoji/fimoji_replace.py",
+    "voiceover-fimoji": "presets/03-face-fimoji/compositions/fimoji-character.html"
+  },
+  "faceModel": "presets/03-face-fimoji/models/face_landmarker.task",
+  "audio": {
+    "tts": "edge-tts",
+    "targetLufs": -14.0
+  }
+}

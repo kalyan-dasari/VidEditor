@@ -1,0 +1,52 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"nameTag","type":"string","label":"Speaker Tag","default":"HOST"},
+    {"id":"accent","type":"color","label":"Accent Color","default":"#FACC15"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #fim-root { position: relative; width: 1080px; height: 1920px; }
+      .clip { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
+      #fim-avatar {
+        position: absolute; bottom: 260px; left: 50%; transform: translateX(-50%);
+        width: 440px; height: 440px; display: flex; align-items: center; justify-content: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="fim-root" data-composition-id="fimoji-character" data-start="0" data-duration="5" data-width="1080" data-height="1920">
+      <div id="fim-layer" class="clip" data-start="0" data-duration="5">
+        <div id="fim-avatar">
+          <svg width="420" height="420" viewBox="0 0 420 420" fill="none">
+            <circle cx="210" cy="210" r="165" fill="#FDE047" stroke="#0F172A" stroke-width="12" />
+            <circle cx="132" cy="235" r="24" fill="#FB7185" opacity="0.55" />
+            <circle cx="288" cy="235" r="24" fill="#FB7185" opacity="0.55" />
+            <ellipse id="eye-l" cx="155" cy="180" rx="18" ry="26" fill="#0F172A" />
+            <ellipse id="eye-r" cx="265" cy="180" rx="18" ry="26" fill="#0F172A" />
+            <circle cx="149" cy="171" r="6" fill="#FFFFFF" />
+            <circle cx="259" cy="171" r="6" fill="#FFFFFF" />
+            <ellipse id="fim-mouth" cx="210" cy="272" rx="44" ry="18" fill="#0F172A" />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#fim-avatar", { opacity: 0, scale: 0.78, y: 50 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(1.6)" }, 0);
+      tl.to("#fim-avatar", { y: -12, duration: 0.7, repeat: 6, yoyo: true, ease: "sine.inOut" }, 0.3);
+      tl.to("#fim-mouth", { scaleY: 1.85, duration: 0.14, repeat: 28, yoyo: true, ease: "power1.inOut", transformOrigin: "50% 50%" }, 0.25);
+      tl.to(["#eye-l", "#eye-r"], { scaleY: 0.1, duration: 0.08, repeat: 2, yoyo: true, repeatDelay: 1.9, transformOrigin: "50% 50%" }, 1.4);
+      window.__timelines["fimoji-character"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

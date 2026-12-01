@@ -115,11 +115,20 @@ Then look at what you changed: `npx hyperframes snapshot --at <seconds>` (or `--
 5. Sub-compositions use `data-composition-src="compositions/file.html"` to reference other HTML files
 6. Only deterministic logic — no `Date.now()`, no `Math.random()`, no network fetches
 
-## Default Reel Style (Master Style Sheet)
+## Default Reel Style & Multi-Style Selector
 
-Before designing, scripting, animating, or rendering any Reel in this workspace, read and apply [Style Reference/Master Style Sheet.md](file:///k:/Big%20Things/VidEditor/Style%20Reference/Master%20Style%20Sheet.md).
+Before designing, scripting, animating, or rendering any video in this workspace, check which style the user selected (default: **Style 1**):
 
-- Apply its pacing (`2.0s–3.5s` shot cadence, zero dead air), transitions (hard cuts, diagonal band wipes, blur-zooms, rare glitch pivots), dual-font kinetic captions, micro-animated motion grammar, and `-14 LUFS` 3-layer sound design to **every Reel** you build.
-- **Take inspiration, don't copy:** adapt the visual theme, palette, typography, and motion choices to each Reel's topic rather than cloning any reference creator's exact layout, handle, or branding.
-- **Saved Preset (`presets/tenglish-split-reel/`):** Reusable 1080×1920 split-screen Reel starter ([preset.json](file:///k:/Big%20Things/VidEditor/presets/tenglish-split-reel/preset.json), [reel-template.html](file:///k:/Big%20Things/VidEditor/presets/tenglish-split-reel/reel-template.html), parameterized `compositions/`, and [audio-sfx-builder.py](file:///k:/Big%20Things/VidEditor/presets/tenglish-split-reel/audio-sfx-builder.py)).
-- Save final rendered Reels to `Export/`.
+| # | Style | Files / Entrypoint |
+| --- | --- | --- |
+| **1** | **Tenglish Split Reel** *(default)* | [Master Style Sheet.md](file:///k:/Big%20Things/VidEditor/Style%20Reference/Master%20Style%20Sheet.md) & [presets/tenglish-split-reel/](file:///k:/Big%20Things/VidEditor/presets/tenglish-split-reel) |
+| **2** | **Stickman Video Director** | [presets/02-stickman/style-sheet.md](file:///k:/Big%20Things/VidEditor/presets/02-stickman/style-sheet.md) (`kaomei/stickman-video-director` `B1–B8` Code Engine) |
+| **3** | **Face Replace / Fimoji** | [presets/03-face-fimoji/preset.json](file:///k:/Big%20Things/VidEditor/presets/03-face-fimoji/preset.json) (`fimoji_replace.py` via `.venv` MediaPipe + HyperFrames rig) |
+| **4** | **Cartoon Educational Story** | [presets/04-cartoon-story/preset.json](file:///k:/Big%20Things/VidEditor/presets/04-cartoon-story/preset.json) (2D scenes, quiz callouts, Edge TTS) |
+| **5** | **Tharun Speaks Style** | [Tharun-Speaks Style Sheet.md](file:///k:/Big%20Things/VidEditor/Style%20Reference/Tharun-Speaks%20Style%20Sheet.md) & [presets/05-tharun-speaks/](file:///k:/Big%20Things/VidEditor/presets/05-tharun-speaks) |
+| **6** | **Brand Avatar — Chithra** *(planned)* | [presets/06-brand-avatar-chithra/PLAN.md](file:///k:/Big%20Things/VidEditor/presets/06-brand-avatar-chithra/PLAN.md) |
+
+- **Forensic Reference Decomposer:** Use `K:\Big Things\VidEditor\.venv\Scripts\rea-video.exe --lang en decompose <video>` when analyzing new reference videos.
+- **Storage Rule:** Keep `.venv/`, `.cache/`, `.tmp/`, and `tools/` on `K:\` (`TEMP`/`TMP` pointed to `K:\Big Things\VidEditor\.tmp`) to preserve `C:\` disk space.
+- **Take inspiration, don't copy:** adapt visual themes, palettes, and copy to each video's topic.
+- Save final rendered MP4s to `Export/`.
